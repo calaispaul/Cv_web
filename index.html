@@ -340,7 +340,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
           <span class="cap">Cycle ingénieur</span>
         </a>
         <a class="tile s last" href="#projets">
-          <span class="tv blk"><span class="bign red">05</span><span class="mono tiny">projets</span></span>
+          <span class="tv blk"><span class="bign red">08</span><span class="mono tiny">projets</span></span>
           <span class="cap">Réalisations</span>
         </a>
       </div>
@@ -445,11 +445,14 @@ const CARDS=[
   {n:'03',t:'Funkytown',x:"Réseau d'une ville simulée : segmentation VLAN, adressage IP, services réseau.",k:['Réseau','VLAN','SQL']},
   {n:'04',t:'Site de recherche de stage',x:"Un site web pour les recherches de stage.",k:['PHP','HTML','CSS']},
   {n:'05',t:'Site du BDE CESI Lille',x:"La collection 2026-2027 présentée en 3D. bde-cesi-lille.fr",k:['JavaScript','Three.js','HTML/CSS'],logo:'logos/bde-cesi-lille.png'}
+  ,{n:'06',t:'GreenReso — maquette du SI',x:"Infrastructure Windows Server virtualisée pour une PME de 40 personnes sur 3 sites : Active Directory, droits, GPO, VLAN et scripts PowerShell.",k:['Active Directory','PowerShell','GPO','VLAN']}
+  ,{n:'07',t:'TechNova — refonte de l\u2019infrastructure',x:"Passer d'un serveur unique géré à la main à un SI virtualisé, segmenté (LAN / DMZ) et piloté par Active Directory.",k:['AD DS','DNS','DMZ','Pare-feu']}
+  ,{n:'08',t:'Optimisation de tournées',x:"Recherche opérationnelle sur un problème de tournée NP-difficile : modélisation, choix de méthode et plan d'expérience.",k:['Recherche opérationnelle','Complexité','Algorithmique']}
 ];
 const SKILLS=[
   {t:'Développement web',x:"Sites de recherche de stage et du BDE.",c:['PHP','HTML/CSS','JavaScript','Three.js']},
   {t:'Programmation',x:"Langages bas et haut niveau, programmation orientée objet.",c:['C','C++','Python','POO']},
-  {t:'Réseau & systèmes',x:"VLAN, adressage IP, services réseau (Funkytown).",c:['VLAN','VLSM','SQL','Git','Terminal','Arduino']}
+  {t:'Réseau & systèmes',x:"VLAN, adressage IP, Active Directory et automatisation PowerShell (Funkytown, GreenReso, TechNova).",c:['VLAN','VLSM','Active Directory','PowerShell','Windows Server','SQL','Git','Arduino']}
 ];
 const SOFT=[
   ['Aisance orale',"Mandats de délégué, démarchage commercial chez IZI by EDF"],
@@ -574,6 +577,92 @@ const PROJECTS={
       <div class="modal-body">
         <p>Conception et mise en place du site web du BDE CESI Lille, avec une présentation en 3D de la collection 2026-2027.</p>
         <p><a href="https://bde-cesi-lille.fr" target="_blank" rel="noopener">bde-cesi-lille.fr</a></p>
+      </div>
+    `
+  },
+  6:{
+    num:'06',
+    title:'GreenReso — maquette du SI',
+    tech:['Windows Server 2022','Active Directory','DNS','DHCP','GPO','PowerShell','NTFS / SMB','pfSense','VLAN','Hyper-V'],
+    content:`
+      <p class="modal-section-label">Contexte</p>
+      <div class="modal-body">
+        <p>GreenReso, une PME de 40 personnes répartie en 5 services et 3 sites, n'avait ni annuaire, ni droits structurés, ni sauvegarde fiable : comptes locaux, disques externes, clés USB, aucune politique de mot de passe et des postes encore sous Windows 8.</p>
+        <p>Projet CESI : concevoir l'infrastructure cible, la monter en maquette virtualisée et la documenter dans un dossier technique, avec un guide de sensibilisation à la cybersécurité et une soutenance.</p>
+      </div>
+      <p class="modal-section-label">Architecture</p>
+      <div class="modal-body">
+        <ul class="modal-list">
+          <li><strong>Active Directory</strong> sur deux contrôleurs de domaine (greenreso.local), trois sites AD reliés au siège par VPN IPsec.</li>
+          <li><strong>Réseau segmenté en VLAN</strong> : serveurs, un VLAN par service, imprimantes, Wi-Fi 802.1X, invités, administration, et un VLAN isolé pour les postes Windows 8. Un pare-feu pfSense arbitre tous les flux, tout le reste est refusé.</li>
+          <li><strong>Droits en modèle AGDLP</strong> : la matrice des droits du sujet est traduite en groupes globaux et locaux de domaine. Aucun droit n'est donné à une personne, et les dossiers non autorisés sont invisibles.</li>
+          <li><strong>Stratégies de groupe</strong> : mots de passe de 12 caractères, verrouillage de session, blocage des clés USB, lecteurs réseau, redirection des documents, BitLocker, audit.</li>
+          <li><strong>Sauvegarde 3-2-1</strong> : versions précédentes, NAS local et copie chiffrée hors site, avec une restauration de test chaque trimestre.</li>
+        </ul>
+      </div>
+      <p class="modal-section-label">Automatisation</p>
+      <div class="modal-body">
+        <p>Six scripts PowerShell, tous utilisables en simulation avec <code>-WhatIf</code> : initialisation de l'AD, création de comptes par les RH sans droits d'administrateur (login sans accent, homonymes, mot de passe temporaire aléatoire, journalisation), arborescence et droits NTFS, dossiers personnels avec quota, GPO et départ d'un collaborateur.</p>
+      </div>
+      <p class="modal-section-label">Ce que j'ai appris</p>
+      <div class="modal-body">
+        <p>Concevoir un SI complet de bout en bout, de la segmentation réseau aux droits sur les dossiers, automatiser l'administration Windows en PowerShell, et valider une maquette avec un plan de recette de 16 tests.</p>
+      </div>
+    `
+  },
+  7:{
+    num:'07',
+    title:'TechNova — refonte de l\u2019infrastructure',
+    tech:['Active Directory','DNS','Virtualisation','VMware','Pare-feu','DMZ','PowerShell','GPO'],
+    content:`
+      <p class="modal-section-label">Contexte</p>
+      <div class="modal-body">
+        <p>TechNova, une start-up en forte croissance, tournait sur un vieux serveur unique : comptes créés à la main, aucun annuaire, aucun pare-feu, un DNS tenu par une seule personne et des applications exposées sur Internet sans inventaire.</p>
+      </div>
+      <p class="modal-section-label">Problématique</p>
+      <div class="modal-body">
+        <p>Comment doter TechNova d'un système d'information centralisé, sécurisé, automatisé et capable de suivre sa croissance, sans couper les applications en place ?</p>
+      </div>
+      <p class="modal-section-label">Solution proposée</p>
+      <div class="modal-body">
+        <ul class="modal-list">
+          <li><strong>Architecture cible</strong> en quatre zones : DMZ, LAN serveurs, LAN utilisateurs et VLAN d'administration, avec un seul flux entrant (HTTPS vers un reverse proxy).</li>
+          <li><strong>Active Directory et DNS intégré</strong> sur deux contrôleurs de domaine, enregistrements SRV et redirecteurs.</li>
+          <li><strong>Matrice des flux</strong> en « tout refuser sauf », comptes d'administration séparés, modèle en niveaux, GPO de base, LAPS et MFA.</li>
+          <li><strong>Protocole de déploiement en 5 phases</strong> : audit du vieux serveur, virtualisation, installation AD/DNS, jonction des postes et création des comptes en masse depuis un CSV, puis migration des applications.</li>
+        </ul>
+      </div>
+      <p class="modal-section-label">Ce que j'ai appris</p>
+      <div class="modal-body">
+        <p>Le lien entre AD et DNS, démontré en maquette (un poste pointé vers un DNS public ne trouve plus le domaine), la segmentation LAN / DMZ, le moindre privilège et le déploiement reproductible en PowerShell.</p>
+      </div>
+    `
+  },
+  8:{
+    num:'08',
+    title:'Optimisation de tournées',
+    tech:['Recherche opérationnelle','Complexité','Programmation linéaire','Programmation dynamique','Méta-heuristiques','Plan d\'expérience'],
+    content:`
+      <p class="modal-section-label">Contexte</p>
+      <div class="modal-body">
+        <p>Dans le cadre d'une réponse à un appel de l'ADEME, il fallait optimiser une tournée de livraison. Une première étape a démontré que le problème est NP-difficile : aucun algorithme exact ne peut le résoudre en temps polynomial.</p>
+      </div>
+      <p class="modal-section-label">Problématique</p>
+      <div class="modal-body">
+        <p>Quelle méthode de recherche opérationnelle choisir pour viser l'optimum sur quelques villes, tout en produisant une bonne solution sur un grand nombre de villes, avec un prototype à livrer en quelques jours ?</p>
+      </div>
+      <p class="modal-section-label">Démarche</p>
+      <div class="modal-body">
+        <ul class="modal-list">
+          <li><strong>Classer le problème</strong> : optimisation discrète avec contraintes (chaque ville visitée une fois, retour au départ).</li>
+          <li><strong>Comparer les méthodes</strong> : programmation linéaire et Simplexe (PuLP), programmation dynamique, méta-heuristiques (recuit simulé, algorithmes génétiques, colonies de fourmis).</li>
+          <li><strong>Approche adaptative</strong> : méthode exacte sur les petites instances, méthode approchée sur les grandes.</li>
+          <li><strong>Plan d'expérience</strong> : instances de taille croissante, temps de calcul, écart à la meilleure solution connue, répétitions pour les méthodes aléatoires.</li>
+        </ul>
+      </div>
+      <p class="modal-section-label">Ce que j'ai appris</p>
+      <div class="modal-body">
+        <p>Les classes de complexité (P, NP, NP-complet), la modélisation d'un problème selon la méthode choisie, le fonctionnement des algorithmes génétiques, et la manière de démontrer les performances et les limites d'un algorithme.</p>
       </div>
     `
   },
