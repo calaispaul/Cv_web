@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Doto:ROND,wght@0..100,100..900&family=Instrument+Serif&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<script>document.documentElement.classList.add('js')</script>
 <style>
 :root{
   --bg:#f1f1f1; --card:#fff; --ink:#0a0a0a; --mute:#6e6e6e; --line:#dcdcdc; --red:#d71921;
@@ -26,8 +27,6 @@
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
-  background-image:radial-gradient(circle,rgba(0,0,0,.22) 1.2px,transparent 1.6px);background-size:152px 152px;background-position:40px 30px}
 a{color:inherit}
 ::selection{background:var(--red);color:#fff}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
@@ -91,9 +90,36 @@ nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width
 .eq b{font:700 7px var(--mono);color:var(--mute);margin-top:3px}
 .phbtn{width:30px;height:16px;border-radius:5px;background:var(--red)}
 .center{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;align-self:stretch;min-height:calc(100svh - 124px)}
-.me{display:block;width:100%;height:auto;max-height:max(360px,calc(100svh - 300px));object-fit:contain;object-position:bottom;user-select:none;-webkit-user-drag:none;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.me{display:block;width:100%;height:auto;max-height:max(360px,calc(100svh - 300px));object-fit:contain;object-position:bottom;user-select:none;-webkit-user-drag:none}
 @keyframes rise{from{opacity:0;transform:translateY(30px)}}
-.idcard{position:relative;width:min(720px,100%);margin-top:-170px;background:linear-gradient(115deg,rgba(255,255,255,.96),rgba(242,242,242,.9));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;padding:20px 20px 20px;box-shadow:0 10px 40px rgba(0,0,0,.06);animation:rise 1s .15s cubic-bezier(.2,.8,.2,1) both}
+.idcard{position:relative;width:min(720px,100%);margin-top:-170px;background:linear-gradient(115deg,rgba(255,255,255,.96),rgba(242,242,242,.9));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;padding:20px 20px 20px;box-shadow:0 10px 40px rgba(0,0,0,.06)}
+.js .me,.js .idcard,.js .tile{opacity:0}
+.ready .me,.ready .idcard,.ready .tile{opacity:1}
+.ready .me{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.ready .idcard{animation:rise 1s .15s cubic-bezier(.2,.8,.2,1) both}
+.ready .tile{animation:rise .8s calc(.25s + var(--i,0)*.07s) cubic-bezier(.2,.8,.2,1) both}
+
+/* ÉCRAN DE CHARGEMENT */
+#loader{position:fixed;inset:0;z-index:300;display:none;place-items:center;background:var(--bg);transition:opacity .6s ease,visibility .6s}
+.js #loader{display:grid}
+#loader.done{opacity:0;visibility:hidden}
+.ld{display:flex;flex-direction:column;align-items:center;gap:26px}
+.ld-name{opacity:0;transition:opacity .3s;font-family:var(--dot);font-weight:900;font-variation-settings:'ROND' 100;font-size:clamp(44px,7vw,84px);line-height:1;letter-spacing:.02em}
+.ld-name.on{opacity:1}
+.ld-bar{display:flex;gap:8px}
+.ld-bar i{width:10px;height:10px;border-radius:50%;background:var(--line);transition:background .2s}
+.ld-bar i.f{background:var(--ink)}
+.ld-bar i.f:last-of-type{background:var(--red)}
+.ld-meta{display:flex;justify-content:space-between;width:100%;color:var(--mute)}
+.ld-meta b{font-weight:400;color:var(--ink)}
+
+/* LOGOS */
+.logo-img{display:block;max-width:72%;max-height:58%;object-fit:contain}
+.tile .tv.lg{padding:14px}
+.tv.lg .pl{background:var(--bg);color:var(--ink)}
+.rlogo{display:block;height:44px;width:auto;margin-bottom:12px}
+.pcard .plogo{position:absolute;top:24px;right:70px;height:34px;width:auto;filter:invert(1);opacity:.85}
+.m-logo{height:64px;width:auto;margin:6px 0 4px}
 .idcard h1{font-family:var(--dot);font-weight:900;font-variation-settings:'ROND' 100;font-size:clamp(26px,2.6vw,34px);line-height:1;margin:0 0 34px;letter-spacing:.02em}
 .specs{list-style:none;display:grid;gap:12px;margin-bottom:24px;font-size:13px}
 .specs li{display:flex;gap:12px;align-items:center}
@@ -237,10 +263,18 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 /* REVEAL */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .rv.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.js .me,.js .idcard,.js .tile{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<div id="loader" role="status" aria-live="polite">
+  <div class="ld">
+    <p class="ld-name">PAUL.C</p>
+    <div class="ld-bar" id="ldbar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="ld-meta mono"><span>Chargement</span><b id="ldpct">000%</b></p>
+  </div>
+</div>
+<script>{const n=document.querySelector('.ld-name'),on=()=>n.classList.add('on');setTimeout(on,1200);if(document.fonts&&document.fonts.load)document.fonts.load("900 60px Doto").then(on,on);else on();}</script>
 
 <nav>
   <a class="logo" href="#accueil">PAUL.C</a>
@@ -258,7 +292,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
   <header class="stage" id="accueil">
     <div class="side left">
       <a class="tile w" href="#experiences">
-        <span class="tv blk"><span class="pl l mono">Stage</span><span class="pl r mono">2026</span><span class="dotw">SECOIAM</span></span>
+        <span class="tv lg"><img class="logo-img" src="logos/secoiam.png" alt="SECOIAM"/><span class="pl l mono">Stage</span><span class="pl r mono">2026</span></span>
         <span class="cap">Analyste fonctionnel</span>
       </a>
       <div class="pair">
@@ -267,7 +301,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
           <span class="cap">Volley-ball</span>
         </a>
         <a class="tile s" href="#experiences">
-          <span class="tv"><span class="bign">VP</span><span class="mono tiny">BDE CESI</span></span>
+          <span class="tv lg"><img class="logo-img" src="logos/bde-cesi-lille.png" alt="BDE CESI Lille"/><span class="mono tiny">VP · BDE</span></span>
           <span class="cap">Vice-président</span>
         </a>
       </div>
@@ -396,8 +430,8 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 {
 /* ── DONNÉES ── */
 const EXP=[
-  {d:'20.04 — 24.07.2026',t:'Stage analyste fonctionnel',w:'SECOIAM',tag:'Stage',x:"Optimisation fonctionnelle de BALZ'AM, un outil d'analyse de données de diagnostics amiante. Tests opérationnels sur des cas d'usage réels pour analyser les parcours utilisateurs et identifier les points de friction, puis recommandations pour améliorer l'expérience utilisateur, la performance et la fiabilité de la solution."},
-  {d:'2026 — Aujourd\'hui',t:'Vice-Président du Bureau des Étudiants',w:'BDE CESI Lille',tag:'Bénévolat',x:"Élu Vice-Président après avoir été Responsable Développement Commercial (financements et partenariats). Direction stratégique du BDE, coordination des équipes, supervision des projets associatifs et mise en place de notre site web."},
+  {d:'20.04 — 24.07.2026',t:'Stage analyste fonctionnel',w:'SECOIAM',logo:'logos/secoiam.png',tag:'Stage',x:"Optimisation fonctionnelle de BALZ'AM, un outil d'analyse de données de diagnostics amiante. Tests opérationnels sur des cas d'usage réels pour analyser les parcours utilisateurs et identifier les points de friction, puis recommandations pour améliorer l'expérience utilisateur, la performance et la fiabilité de la solution."},
+  {d:'2026 — Aujourd\'hui',t:'Vice-Président du Bureau des Étudiants',w:'BDE CESI Lille',logo:'logos/bde-cesi-lille.png',tag:'Bénévolat',x:"Élu Vice-Président après avoir été Responsable Développement Commercial (financements et partenariats). Direction stratégique du BDE, coordination des équipes, supervision des projets associatifs et mise en place de notre site web."},
   {d:'2021',t:'Stage découverte — Responsable vente',w:'IZI by EDF',tag:'Stage',x:"Immersion au cœur de la rénovation énergétique : missions de gestion de projet et de démarchage commercial, qui ont affiné mon sens du contact humain et ma compréhension de la relation client."}
 ];
 const EDU=[
@@ -410,7 +444,7 @@ const CARDS=[
   {n:'02',t:'Jeu de la Vie',x:"L'automate cellulaire de Conway en architecture orientée objet.",k:['C++','POO']},
   {n:'03',t:'Funkytown',x:"Réseau d'une ville simulée : segmentation VLAN, adressage IP, services réseau.",k:['Réseau','VLAN','SQL']},
   {n:'04',t:'Site de recherche de stage',x:"Un site web pour les recherches de stage.",k:['PHP','HTML','CSS']},
-  {n:'05',t:'Site du BDE CESI Lille',x:"La collection 2026-2027 présentée en 3D. bde-cesi-lille.fr",k:['JavaScript','Three.js','HTML/CSS']}
+  {n:'05',t:'Site du BDE CESI Lille',x:"La collection 2026-2027 présentée en 3D. bde-cesi-lille.fr",k:['JavaScript','Three.js','HTML/CSS'],logo:'logos/bde-cesi-lille.png'}
 ];
 const SKILLS=[
   {t:'Développement web',x:"Sites de recherche de stage et du BDE.",c:['PHP','HTML/CSS','JavaScript','Three.js']},
@@ -535,6 +569,7 @@ const PROJECTS={
     title:'Site du BDE CESI Lille',
     tech:['HTML','CSS','JavaScript','Three.js'],
     content:`
+      <img class="m-logo" src="logos/bde-cesi-lille.png" alt="BDE CESI Lille"/>
       <p class="modal-section-label">À propos</p>
       <div class="modal-body">
         <p>Conception et mise en place du site web du BDE CESI Lille, avec une présentation en 3D de la collection 2026-2027.</p>
@@ -546,10 +581,10 @@ const PROJECTS={
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const row=r=>`<div class="row rv"><p class="mono">${esc(r.d)}</p><div><h3>${esc(r.t)}</h3><p class="where">${esc(r.w)}</p>${r.x?`<p class="txt">${esc(r.x)}</p>`:''}</div>${r.tag?`<span class="pill mono ${r.tag==='En cours'?'r':''}">${esc(r.tag)}</span>`:'<span></span>'}</div>`;
+const row=r=>`<div class="row rv"><p class="mono">${esc(r.d)}</p><div>${r.logo?`<img class="rlogo" src="${r.logo}" alt="${esc(r.w)}" loading="lazy"/>`:''}<h3>${esc(r.t)}</h3><p class="where">${esc(r.w)}</p>${r.x?`<p class="txt">${esc(r.x)}</p>`:''}</div>${r.tag?`<span class="pill mono ${r.tag==='En cours'?'r':''}">${esc(r.tag)}</span>`:'<span></span>'}</div>`;
 $('exp').innerHTML=EXP.map(row).join('');
 $('edu').innerHTML=EDU.map(row).join('');
-$('pgrid').innerHTML=CARDS.map((p,i)=>`<button class="pcard rv" data-p="${i+1}"><span class="n">${p.n}</span><span class="go" aria-hidden="true">↗</span><h3>${esc(p.t)}</h3><p>${esc(p.x)}</p><span class="tags">${p.k.map(k=>`<span>${esc(k)}</span>`).join('')}</span></button>`).join('');
+$('pgrid').innerHTML=CARDS.map((p,i)=>`<button class="pcard rv" data-p="${i+1}"><span class="n">${p.n}</span><span class="go" aria-hidden="true">↗</span>${p.logo?`<img class="plogo" src="${p.logo}" alt="" loading="lazy"/>`:''}<h3>${esc(p.t)}</h3><p>${esc(p.x)}</p><span class="tags">${p.k.map(k=>`<span>${esc(k)}</span>`).join('')}</span></button>`).join('');
 $('skills').innerHTML=SKILLS.map((s,i)=>`<div class="card rv"><p class="mono red">0${i+1}</p><h3>${esc(s.t)}</h3><p>${esc(s.x)}</p><div class="chips">${s.c.map(c=>`<span>${esc(c)}</span>`).join('')}</div></div>`).join('');
 $('soft').innerHTML=SOFT.map(([t,x])=>`<div><h4><span class="rdot"></span>${esc(t)}</h4><p>${esc(x)}</p></div>`).join('');
 $('langs').innerHTML=LANGS.map(([l,v,n])=>`<div class="lang"><span>${l}</span><span class="meter" data-n="${n}">${'<i></i>'.repeat(10)}</span><span class="mono">${v}</span></div>`).join('');
@@ -610,6 +645,29 @@ document.addEventListener('click',e=>{
   e.preventDefault();ovLast=a;openOv(t);
 });
 desk.addEventListener('change',()=>{if(!desk.matches)closeOv();});
+
+/* ── ÉCRAN DE CHARGEMENT ──
+   La progression suit le chargement réel : polices, portrait et logos. */
+{
+  const ld=$('loader'),bar=$('ldbar'),pct=$('ldpct'),N=12;
+  document.querySelectorAll('.tile').forEach((t,i)=>t.style.setProperty('--i',i));
+  const imgs=[...document.querySelectorAll('.stage img')];
+  const jobs=[document.fonts?document.fonts.ready:Promise.resolve(),
+    ...imgs.map(im=>im.complete?Promise.resolve():new Promise(r=>{im.addEventListener('load',r,{once:true});im.addEventListener('error',r,{once:true});}))];
+  let done=0,shown=0,t0=performance.now(),fin=false;
+  jobs.forEach(j=>j.then(()=>done++));
+  const finish=()=>{if(fin)return;fin=true;ld.classList.add('done');document.documentElement.classList.add('ready');setTimeout(()=>ld.remove(),700);};
+  (function tick(now){
+    const target=Math.min(done/jobs.length,(now-t0)/700);      /* au moins 0,7 s pour voir l'animation */
+    shown+=(target-shown)*.18; if(target>=1&&shown>.995)shown=1;
+    const v=Math.round(shown*100);
+    pct.textContent=String(v).padStart(3,'0')+'%';
+    [...bar.children].forEach((d,i)=>d.classList.toggle('f',i<Math.round(shown*N)));
+    if(shown>=1){setTimeout(finish,180);return;}
+    if(now-t0>8000){finish();return;}                         /* filet de sécurité */
+    requestAnimationFrame(tick);
+  })(t0);
+}
 
 /* ── TUILES DE L'ACCUEIL ── */
 $('tlangs').innerHTML=LANGS.map(([l,v,n])=>`<span class="lg"><span class="mono tiny">${l.slice(0,2).toUpperCase()}</span><span class="meter" data-n="${n}">${'<i></i>'.repeat(10)}</span></span>`).join('');
