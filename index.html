@@ -69,7 +69,6 @@ nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width
 .tv.blk{background:#0a0a0a;color:#fff}
 .pl{position:absolute;bottom:10px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.16);font-size:11px;color:#fff}
 .pl.l{left:10px}.pl.r{right:10px}
-.dotw{font-family:var(--dot);font-weight:900;font-variation-settings:'ROND' 100;font-size:clamp(28px,2.6vw,40px);letter-spacing:.02em}
 .bign{font-family:var(--dot);font-weight:900;font-variation-settings:'ROND' 100;font-size:58px;line-height:.9}
 .bign.sm{font-size:34px}
 .tiny{font-size:10px;color:var(--mute)}
@@ -195,6 +194,7 @@ h2{font-family:var(--dot);font-weight:900;font-size:clamp(40px,6vw,76px);line-he
 .contact li:last-child{border:0}
 .contact a{text-decoration:none;font-weight:500}
 .contact a:hover{color:var(--red)}
+.contact a,footer a{display:inline-block;padding:12px 0;margin:-12px 0}
 .contact span:first-child{color:var(--mute)}
 
 /* LISTES (formation / expériences) */
@@ -247,6 +247,7 @@ h2{font-family:var(--dot);font-weight:900;font-size:clamp(40px,6vw,76px);line-he
 .meter i.f{background:var(--ink)}
 .meter i.f:last-of-type{background:var(--ink)}
 .lang .mono{text-align:right;color:var(--mute)}
+@media(max-width:480px){.lang{grid-template-columns:76px minmax(0,1fr) 40px;gap:10px}.lang .meter{gap:4px;flex-wrap:nowrap}.lang .meter i{width:8px;height:8px}}
 .hobby{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
 .hobby:last-child{border:0}
 .hobby span:last-child{color:var(--mute);text-align:right}
@@ -399,7 +400,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       <div class="grid2">
         <p class="lead rv">Je conjugue rigueur académique et engagement associatif. <em>7 ans</em> de volley-ball en compétition et plusieurs mandats de délégué m'ont donné réactivité et esprit d'équipe, que je veux mettre au service de projets informatiques innovants.</p>
         <ul class="card contact rv">
-          <li><span class="mono">Téléphone</span><span>06 10 47 26 09</span></li>
+          <li><span class="mono">Téléphone</span><a href="tel:+33610472609">06 10 47 26 09</a></li>
           <li><span class="mono">Email</span><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#112;&#97;&#117;&#108;&#46;&#99;&#97;&#108;&#97;&#105;&#115;&#49;&#64;&#118;&#105;&#97;&#99;&#101;&#115;&#105;&#46;&#102;&#114;">&#112;&#97;&#117;&#108;&#46;&#99;&#97;&#108;&#97;&#105;&#115;&#49;&#64;&#118;&#105;&#97;&#99;&#101;&#115;&#105;&#46;&#102;&#114;</a></li>
           <li><span class="mono">Secteur</span><span>Métropole lilloise</span></li>
           <li><span class="mono">LinkedIn</span><a href="https://www.linkedin.com/in/paul-calais-3a9258343" target="_blank" rel="noopener">Paul Calais ↗</a></li>
@@ -475,7 +476,7 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
       <p class="big rv" style="margin-top:24px">PARLONS<span class="red">.</span></p>
       <div class="cgrid rv">
         <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#112;&#97;&#117;&#108;&#46;&#99;&#97;&#108;&#97;&#105;&#115;&#49;&#64;&#118;&#105;&#97;&#99;&#101;&#115;&#105;&#46;&#102;&#114;"><p class="mono red">Email</p><p>&#112;&#97;&#117;&#108;&#46;&#99;&#97;&#108;&#97;&#105;&#115;&#49;&#64;&#118;&#105;&#97;&#99;&#101;&#115;&#105;&#46;&#102;&#114;</p></a>
-        <div><p class="mono red">Téléphone</p><p>06 10 47 26 09</p></div>
+        <a href="tel:+33610472609"><p class="mono red">Téléphone</p><p>06 10 47 26 09</p></a>
         <a href="https://www.linkedin.com/in/paul-calais-3a9258343" target="_blank" rel="noopener"><p class="mono red">LinkedIn</p><p>Paul Calais ↗</p></a>
       </div>
     </div>
